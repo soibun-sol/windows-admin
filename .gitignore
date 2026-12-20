@@ -1,0 +1,10 @@
+# Script output and local data: never commit
+*.csv
+!examples/*.csv
+output/
+*.log
+*.xml
+# Editor / OS clutter
+.DS_Store
+.vscode/
+Thumbs.db
