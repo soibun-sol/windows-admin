@@ -9,8 +9,8 @@ Each script uses the ActiveDirectory module (RSAT), has comment-based help (`Get
 | Script | What it does | Status |
 |---|---|---|
 | `Test-Setup.ps1` | Checks that the machine is ready to run the other scripts (domain, RSAT, permissions) | ✅ |
-| `New-BulkUsers.ps1` | Creates users from a CSV: right OU, department group, temporary password, must change at first logon | planned |
-| `Remove-Employee.ps1` | Offboarding checklist in one command: disable, scramble password, remove groups, move to Disabled Users, date stamp | planned |
+| `New-BulkUsers.ps1` | Creates users from a CSV: right OU, department group, temporary password, must change at first logon. Skips existing users; one bad row doesn't stop the rest | ✅ |
+| `Remove-Employee.ps1` | Offboarding checklist in one command: disable, random password, remove groups, audit note, move to Disabled Users. Refuses admin accounts and your own account; accepts pipeline input | ✅ |
 | `Get-StaleAccounts.ps1` | Users and computers with no logon in N days, exported to CSV | planned |
 | `Get-LockoutReport.ps1` | Locked-out accounts and the computer each lockout came from (Event ID 4740) | planned |
 
@@ -25,6 +25,13 @@ cd C:\Scripts\windows-admin
 ```
 
 Scripts are unsigned, so the execution policy must allow local scripts (`RemoteSigned`).
+
+Always preview first:
+
+```powershell
+.\scripts\New-BulkUsers.ps1 -CsvPath .\examples\new-users.csv -WhatIf
+.\scripts\Remove-Employee.ps1 -Identity nbrooks -Ticket INC-1001 -WhatIf
+```
 
 ## Notes
 
